@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Subjects - Student Management{% endblock %}
+
+{% block content %}
+<div style="max-width: var(--max-width); margin: 0 auto;">
+    <div class="card" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1 style="margin: 0;">Subjects</h1>
+        {% if current_user.role == 'admin' %}
+        <a href="{{ url_for('add_subject') }}" style="background: var(--accent); color: white; padding: 8px 16px; border-radius: 4px; text-decoration: none;">+ Add Subject</a>
+        {% endif %}
+    </div>
+
+    {% if subjects %}
+    <div class="card">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--border); background: rgba(148, 163, 184, 0.1);">
+                    <th style="padding: 12px; text-align: left; color: var(--accent);">Subject Name</th>
+                    <th style="padding: 12px; text-align: left; color: var(--accent);">Code</th>
+                    <th style="padding: 12px; text-align: left; color: var(--accent);">Credit Hours</th>
+                    <th style="padding: 12px; text-align: left; color: var(--accent);">Description</th>
+                    {% if current_user.role == 'admin' %}
+                    <th style="padding: 12px; text-align: center; color: var(--accent);">Actions</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for subject in subjects %}
+                <tr style="border-bottom: 1px solid var(--border);">
+                    <td style="padding: 12px; color: var(--text);">{{ subject.name }}</td>
+                    <td style="padding: 12px; color: var(--text);">{{ subject.code }}</td>
+                    <td style="padding: 12px; color: var(--text);">{{ subject.credit_hours }}</td>
+                    <td style="padding: 12px; color: var(--muted);">{{ subject.description or '-' }}</td>
+                    {% if current_user.role == 'admin' %}
+                    <td style="padding: 12px; text-align: center;">
+                        <a href="{{ url_for('edit_subject', id=subject.id) }}" style="color: var(--accent); text-decoration: none; margin-right: 10px;">Edit</a>
+                        <form method="POST" action="{{ url_for('delete_subject', id=subject.id) }}" style="display: inline; margin: 0;">
+                            <button type="submit" style="background: none; border: none; color: #ef4444; cursor: pointer; padding: 0;" onclick="return confirm('Delete this subject?');">Delete</button>
+                        </form>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="card" style="text-align: center; color: var(--muted);">
+        <p>No subjects found. {% if current_user.role == 'admin' %}<a href="{{ url_for('add_subject') }}">Create one</a>{% endif %}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

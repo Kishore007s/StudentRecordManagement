@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Staff Login - Student Management Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <style>
+        body{padding:0}
+        .login-header{text-align:center; margin-bottom:28px}
+        .login-header .title{font-size:24px; font-weight:700; color:var(--dark-text); margin:0 0 4px 0}
+        .login-header .subtitle{font-size:14px; color:var(--dark-muted); margin:0}
+        .btn-container{display:grid; gap:10px; margin-top:18px}
+        .btn-login{width:100%}
+        .error{color:#ff6b6b; background:rgba(255,107,107,0.12); padding:10px 12px; border-radius:8px; border-left:4px solid #ff6b6b; margin-bottom:12px; font-size:13px}
+    </style>
+</head>
+<body class="login-page">
+    <div class="card center-card">
+        <div class="login-header">
+            <h1 class="title">Staff Portal</h1>
+            <p class="subtitle">Please sign in with your staff credentials</p>
+        </div>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" class="form-grid">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter your staff username" required autofocus />
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required />
+
+            <div class="btn-container">
+                <button type="submit" class="primary btn-login">Sign In</button>
+            </div>
+        </form>
+
+        <div style="text-align:center; margin-top:12px; color:var(--dark-muted)">
+            If you don't have staff access, contact the administrator.
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e){
+            const user = document.getElementById('username').value.trim();
+            const pwd = document.getElementById('password').value;
+            if(!user || !pwd){
+                e.preventDefault();
+                alert('Please enter username and password');
+                return false;
+            }
+            return true;
+        });
+    </script>
+</body>
+</html>

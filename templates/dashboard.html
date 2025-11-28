@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<style>
+    body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f1f5f9 }
+    .container { background: #1e293b; border: 1px solid rgba(51,65,85,0.3); color: #f1f5f9; padding: 20px; border-radius: 8px; margin: 20px }
+    h2 { color: #f1f5f9 }
+    .card { background: linear-gradient(135deg, #334155 0%, #475569 100%); border: 1px solid rgba(100,116,139,0.3); color: #f1f5f9; border-radius: 6px }
+    a { color: #3b82f6; text-decoration: none; padding: 8px 16px; border-radius: 4px; display: inline-block; font-size: 14px; font-weight: 500 }
+    a.primary { background: #3b82f6; color: #f1f5f9 }
+    a.primary:hover { background: #2563eb }
+    a.secondary { background: transparent; border: 1px solid #3b82f6; color: #3b82f6 }
+    a.secondary:hover { background: rgba(59,130,246,0.1) }
+</style>
+<div class="container">
+    <h2>Welcome, {{ username }}</h2>
+    <div style="display:flex; gap:12px; margin-top:12px; align-items:center">
+        <div class="card" style="padding:14px; min-width:160px">
+            <div style="font-size:20px; font-weight:700; color:#10b981">{{ total_students }}</div>
+            <div style="color:#cbd5e1">Total Students</div>
+        </div>
+        <div class="card" style="padding:14px; min-width:160px">
+            <div style="font-size:20px; font-weight:700; color:#f59e0b">{{ total_courses }}</div>
+            <div style="color:#cbd5e1">Total Courses</div>
+        </div>
+    </div>
+
+    <div style="margin-top:18px; display:flex; gap:8px">
+        <a class="primary" href="{{ url_for('students') }}">Manage Students</a>
+        <a class="secondary" href="{{ url_for('courses') }}">Manage Courses</a>
+        <a class="secondary" href="{{ url_for('export_students') }}">Export CSV</a>
+    </div>
+</div>
+{% endblock %}

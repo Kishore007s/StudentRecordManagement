@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login - Student Management Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <style>
+        body{padding:0}
+        .login-header{text-align:center; margin-bottom:28px}
+        .login-header .title{font-size:24px; font-weight:700; color:var(--dark-text); margin:0 0 4px 0}
+        .login-header .subtitle{font-size:14px; color:var(--dark-muted); margin:0}
+        .checkbox-group{display:flex; align-items:center; gap:8px; margin-top:12px}
+        .checkbox-group input[type="checkbox"]{cursor:pointer}
+        .checkbox-group label{margin:0; font-size:13px; color:var(--dark-muted); cursor:pointer}
+        .btn-container{display:grid; gap:10px; margin-top:18px}
+        .btn-login{width:100%}
+        .register-link{text-align:center; padding-top:12px; border-top:1px solid rgba(51,65,85,0.3)}
+        .register-link a{font-size:14px; color:var(--dark-accent); text-decoration:none; font-weight:500}
+        .register-link a:hover{text-decoration:underline}
+        .error{color:#ff6b6b; background:rgba(255,107,107,0.12); padding:10px 12px; border-radius:8px; border-left:4px solid #ff6b6b; margin-bottom:12px; font-size:13px}
+        datalist{display:none}
+    </style>
+</head>
+<body class="login-page">
+    <div class="card center-card">
+        <div class="login-header">
+            <h1 class="title">Welcome Back</h1>
+            <p class="subtitle">Student Management Portal</p>
+        </div>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" class="form-grid">
+            <label for="role">Login As</label>
+            <select id="role" name="role" required style="padding:11px 14px; border:1px solid #e6eef8; border-radius:8px; background:#fbfdff; font-size:14px; color:#0f172a; appearance: none; cursor: pointer">
+                <option value="">-- Select Role --</option>
+                <option value="admin">Admin</option>
+                <option value="staff">Staff</option>
+                <option value="student">Student</option>
+            </select>
+
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter your username" required autofocus />
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required />
+
+            <label for="course">Course (optional)</label>
+            <input list="courses-list" id="course" name="course" placeholder="Select or type your course" />
+            <datalist id="courses-list">
+                <option value="B.Sc Computer Science">
+                <option value="B.Sc Mathematics">
+                <option value="B.Com">
+                <option value="B.A English">
+                <option value="B.Tech Computer Science">
+                <option value="B.E Mechanical">
+                <option value="BCA">
+                <option value="BBA">
+                <option value="M.Sc Computer Science">
+                <option value="M.Sc Mathematics">
+                <option value="M.Com">
+                <option value="M.A English">
+                <option value="M.Tech Computer Science">
+                <option value="MBA">
+                <option value="MCA">
+            </datalist>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="remember" name="remember" />
+                <label for="remember">Remember me for 30 days</label>
+            </div>
+
+            <div class="btn-container">
+                <button type="submit" class="primary btn-login">Sign In</button>
+            </div>
+        </form>
+
+        <div class="register-link">
+            Don't have an account? <a href="{{ url_for('register') }}">Create one</a>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e){
+            const role = document.getElementById('role').value.trim();
+            const user = document.getElementById('username').value.trim();
+            const pwd = document.getElementById('password').value;
+            if(!role){
+                e.preventDefault();
+                alert('Please select a login role');
+                return false;
+            }
+            if(!user || !pwd){
+                e.preventDefault();
+                alert('Please enter username and password');
+                return false;
+            }
+            return true;
+        });
+    </script>
+</body>
+</html>

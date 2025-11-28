@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}User Management{% endblock %}
+{% block content %}
+<style>
+    body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f1f5f9 }
+    .container { background: #1e293b; border: 1px solid rgba(51,65,85,0.3); color: #f1f5f9 }
+    table th { background: #334155; color: #cbd5e1 }
+    table td { border-bottom-color: rgba(51,65,85,0.3); color: #f1f5f9 }
+    table tr:hover { background: rgba(51,65,85,0.3) }
+    .muted { color: #94a3b8 }
+    .btn-quiet { background: transparent; border:1px solid rgba(255,255,255,0.06); color:var(--dark-text); padding:6px 8px; border-radius:6px }
+</style>
+<div class="container">
+    <h2>User Management</h2>
+    <p class="muted">Promote users to staff or demote them back to teacher. Admins cannot be changed here.</p>
+    <table>
+        <thead><tr><th>Username</th><th>Role</th><th>Preferred Course</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.username }}</td>
+                <td>{{ u.role }}</td>
+                <td>{{ u.preferred_course or '' }}</td>
+                <td>
+                    {% if u.role != 'admin' %}
+                        {% if u.role != 'staff' %}
+                            <form method="POST" action="{{ url_for('promote_user', id=u.id) }}" style="display:inline">
+                                <button type="submit" class="btn-quiet">Promote to staff</button>
+                            </form>
+                        {% else %}
+                            <form method="POST" action="{{ url_for('demote_user', id=u.id) }}" style="display:inline">
+                                <button type="submit" class="btn-quiet">Demote to teacher</button>
+                            </form>
+                        {% endif %}
+                    {% else %}
+                        <span class="muted">(admin)</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" style="text-align:center;color:#6b7280;padding:20px">No users</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

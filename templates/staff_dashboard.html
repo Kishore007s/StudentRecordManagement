@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Staff Dashboard{% endblock %}
+{% block content %}
+<style>
+    body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f1f5f9 }
+    .container { background: #1e293b; border: 1px solid rgba(51,65,85,0.3); color: #f1f5f9 }
+    table th { background: #334155; color: #cbd5e1 }
+    table td { border-bottom-color: rgba(51,65,85,0.3); color: #f1f5f9 }
+    table tr:hover { background: rgba(51,65,85,0.3) }
+</style>
+<div class="container">
+    <h2>Staff Dashboard</h2>
+    <p style="color:#cbd5e1">Quick view of students</p>
+    <table>
+        <thead><tr><th>StudentID</th><th>Name</th><th>Course</th><th>Contact</th></tr></thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.student_id }}</td>
+                <td>{{ s.name or '(no name)' }}</td>
+                <td>{{ s.course.name if s.course else '' }}</td>
+                <td>{{ s.contact }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" style="text-align:center;color:#6b7280;padding:20px">No students</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

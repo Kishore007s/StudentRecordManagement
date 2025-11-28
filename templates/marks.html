@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Marks Management - Student Management{% endblock %}
+
+{% block content %}
+<div style="max-width: var(--max-width); margin: 0 auto;">
+    <div class="card" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1 style="margin: 0;">Marks Management</h1>
+        <div style="display:flex; gap:8px; align-items:center">
+            {% if current_user.role in ('teacher', 'admin') %}
+            <a href="{{ url_for('add_marks') }}" style="background: var(--accent); color: white; padding: 8px 16px; border-radius: 4px; text-decoration: none;">+ Add Marks</a>
+            {% endif %}
+            {% if current_user.role in ('teacher', 'admin') %}
+            <a href="{{ url_for('export_marks') }}" style="background: #10b981; color: white; padding: 8px 16px; border-radius: 4px; text-decoration: none;">Export Marks CSV</a>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if marks %}
+    <div class="card">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--border); background: rgba(148, 163, 184, 0.1);">
+                    <th style="padding: 12px; text-align: left; color: var(--accent);">Student ID</th>
+                    <th style="padding: 12px; text-align: left; color: var(--accent);">Student Name</th>
+                    <th style="padding: 12px; text-align: left; color: var(--accent);">Subject</th>
+                    <th style="padding: 12px; text-align: center; color: var(--accent);">Marks (Out of 100)</th>
+                    <th style="padding: 12px; text-align: center; color: var(--accent);">Grade</th>
+                    <th style="padding: 12px; text-align: center; color: var(--accent);">Grade Point</th>
+                    <th style="padding: 12px; text-align: center; color: var(--accent);">Date</th>
+                    {% if current_user.role in ('teacher', 'admin') %}
+                    <th style="padding: 12px; text-align: center; color: var(--accent);">Actions</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for mark in marks %}
+                <tr style="border-bottom: 1px solid var(--border);">
+                    <td style="padding: 12px; color: var(--text);">{{ mark.student.student_id }}</td>
+                    <td style="padding: 12px; color: var(--text);">
+                        <a href="{{ url_for('student_marks', student_id=mark.student.id) }}" style="color: var(--accent); text-decoration: none;">{{ mark.student.name }}</a>
+                    </td>
+                    <td style="padding: 12px; color: var(--text);">{{ mark.subject.name }} ({{ mark.subject.code }})</td>
+                    <td style="padding: 12px; text-align: center; color: var(--text);">{{ mark.marks_obtained }}</td>
+                    <td style="padding: 12px; text-align: center; color: var(--text);">{{ mark.grade }}</td>
+                    <td style="padding: 12px; text-align: center; color: var(--text);">{{ mark.grade_point }}</td>
+                    <td style="padding: 12px; text-align: center; color: var(--muted);">{{ mark.created_at }}</td>
+                    {% if current_user.role in ('teacher', 'admin') %}
+                    <td style="padding: 12px; text-align: center;">
+                        <a href="{{ url_for('edit_marks', id=mark.id) }}" style="color: var(--accent); text-decoration: none; margin-right: 10px;">Edit</a>
+                        <form method="POST" action="{{ url_for('delete_marks', id=mark.id) }}" style="display: inline; margin: 0;">
+                            <button type="submit" style="background: none; border: none; color: #ef4444; cursor: pointer; padding: 0;" onclick="return confirm('Delete these marks?');">Delete</button>
+                        </form>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="card" style="text-align: center; color: var(--muted);">
+        <p>No marks entered yet. {% if current_user.role in ('teacher', 'admin') %}<a href="{{ url_for('add_marks') }}">Add marks now</a>{% endif %}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

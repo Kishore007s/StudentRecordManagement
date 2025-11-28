@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<style>
+    body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f1f5f9 }
+    .container { background: #1e293b; border: 1px solid rgba(51,65,85,0.3); color: #f1f5f9 }
+    table td { color: #f1f5f9 }
+    table th { background: #334155; color: #cbd5e1 }
+    table td { border-bottom-color: rgba(51,65,85,0.3) }
+    table tr:hover { background: rgba(51,65,85,0.3) }
+    input, select { background: #334155; color: #f1f5f9; border-color: rgba(51,65,85,0.5) }
+    input::placeholder { color: #94a3b8 }
+    button.primary { background: #3b82f6 }
+    button.primary:hover { background: #2563eb }
+    a { color: #3b82f6 }
+    h2 { color: #f1f5f9 }
+</style>
+<div class="container">
+    <h2>Students Management</h2>
+    <div style="display:flex; gap:8px; align-items:center; margin-bottom:16px; flex-wrap:wrap">
+        <form method="GET" style="flex:1; min-width:300px; display:flex; gap:8px; align-items:center">
+            <input name="q" placeholder="Search by ID or name" value="{{ q }}" style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef8;font-size:14px" />
+            
+            <div style="flex:1;min-width:200px">
+                <input list="course-list" name="course_name" id="course_filter" placeholder="Filter by course (type or select)" value="{{ course_name }}" style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8;font-size:14px" />
+                <datalist id="course-list">
+                    {% for c in courses %}
+                        <option value="{{ c.name }}">{{ c.name }}</option>
+                    {% endfor %}
+                </datalist>
+            </div>
+            
+            <button class="primary" type="submit">Search</button>
+            <a href="{{ url_for('students') }}" style="padding:10px 14px;border-radius:8px;background:#f1f5f9;text-decoration:none;color:#6b7280;font-size:14px">Clear</a>
+        </form>
+        <a class="secondary" href="{{ url_for('add_student') }}" style="padding:10px 14px;border-radius:8px;background:#eef2ff;color:#0b74de;text-decoration:none;font-weight:500">+ Add Student</a>
+        {% if courses %}
+        <form method="GET" action="{{ url_for('export_students') }}" style="display:inline">
+            <input type="hidden" name="q" value="{{ q }}" />
+            <input type="hidden" name="course_name" value="{{ course_name }}" />
+            <button type="submit" style="padding:10px 14px;border-radius:8px;background:#10b981;color:#f1f5f9;text-decoration:none;font-weight:500;border:none;cursor:pointer;font-size:14px">📥 Export CSV</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <table>
+        <thead><tr><th>StudentID</th><th>Name</th><th>DOB</th><th>Gender</th><th>Course</th><th>Status</th><th>GPA</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.student_id }}</td>
+                <td class="student-name">{{ s.name or '(no name)' }}</td>
+                <td>{{ s.dob }}</td>
+                <td>{{ s.gender }}</td>
+                <td>{{ s.course.name if s.course else '' }}</td>
+                <td>{{ s.status }}</td>
+                <td>{{ s.gpa }}</td>
+                <td>
+                    <a href="{{ url_for('edit_student', id=s.id) }}" style="color:#0b74de;text-decoration:none;font-weight:500">Edit</a> |
+                    <form method="POST" action="{{ url_for('delete_student', id=s.id) }}" style="display:inline" onsubmit="return confirm('Delete this student?')">
+                        <button type="submit" class="secondary" style="background:rgba(225,29,72,0.1);color:#e11d48;border:none;cursor:pointer;padding:4px 8px;border-radius:4px;font-size:13px">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" style="text-align:center;color:#6b7280;padding:20px">No students found</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    // Optional: Auto-filter on course selection from datalist (when user clicks an option)
+    document.getElementById('course_filter').addEventListener('change', function(){
+        this.form.submit();
+    });
+</script>
+{% endblock %}

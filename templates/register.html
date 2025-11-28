@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>/* small inline fallback for very small screens */
+        @media (max-width:420px){.card{padding:16px}};
+    </style>
+</head>
+<body>
+    <div class="card center-card">
+        <h2>Create Account</h2>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        <form method="POST" class="form-grid" id="registerForm">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Choose a username" required />
+
+            <label>Password</label>
+            <input type="password" name="password" id="password" placeholder="Choose a strong password" required />
+
+            <label>Confirm Password</label>
+            <input type="password" name="confirm" id="confirm" placeholder="Repeat password" required />
+
+            <label>Role</label>
+            <select name="role" id="roleSelect" required onchange="toggleAdminCode()">
+                <option value="">-- Select Your Role --</option>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher/Staff</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <label id="adminCodeLabel" style="display:none">Admin Code</label>
+            <input type="password" name="admin_code" id="adminCode" placeholder="Enter admin code (if Admin selected)" style="display:none" />
+
+            <label>Course (optional)</label>
+            <input list="courses-list" name="course" placeholder="Type or select your course (UG/PG)" />
+
+            <datalist id="courses-list">
+                <option value="B.Sc Computer Science">
+                <option value="B.Sc Mathematics">
+                <option value="B.Com">
+                <option value="B.A English">
+                <option value="B.Tech Computer Science">
+                <option value="B.E Mechanical">
+                <option value="BCA">
+                <option value="BBA">
+                <option value="M.Sc Computer Science">
+                <option value="M.Sc Mathematics">
+                <option value="M.Com">
+                <option value="M.A English">
+                <option value="M.Tech Computer Science">
+                <option value="MBA">
+                <option value="MCA">
+            </datalist>
+
+            <div></div>
+            <button type="submit" class="primary">Register</button>
+        </form>
+
+        <script>
+            function toggleAdminCode() {
+                const role = document.getElementById('roleSelect').value;
+                const adminCodeField = document.getElementById('adminCode');
+                const adminCodeLabel = document.getElementById('adminCodeLabel');
+                
+                if (role === 'admin') {
+                    adminCodeField.style.display = 'block';
+                    adminCodeLabel.style.display = 'block';
+                    adminCodeField.required = true;
+                } else {
+                    adminCodeField.style.display = 'none';
+                    adminCodeLabel.style.display = 'none';
+                    adminCodeField.required = false;
+                }
+            }
+
+            // Client-side validation: ensure passwords match and meet a minimal length
+            document.getElementById('registerForm').addEventListener('submit', function(e){
+                const pwd = document.getElementById('password').value;
+                const confirm = document.getElementById('confirm').value;
+                const role = document.getElementById('roleSelect').value;
+                
+                if (!role) {
+                    e.preventDefault();
+                    alert('Please select a role');
+                    return false;
+                }
+                if(pwd.length < 6){
+                    e.preventDefault();
+                    alert('Password must be at least 6 characters long');
+                    return false;
+                }
+                if(pwd !== confirm){
+                    e.preventDefault();
+                    alert('Passwords do not match');
+                    return false;
+                }
+                return true;
+            });
+        </script>
+        <p class="alt-action">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+    </div>
+</body>
+</html>

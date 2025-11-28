@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<style>
+    body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f1f5f9 }
+    .container { background: #1e293b; border: 1px solid rgba(51,65,85,0.3); color: #f1f5f9 }
+    table th { background: #334155; color: #cbd5e1 }
+    table td { border-bottom-color: rgba(51,65,85,0.3) }
+    table tr:hover { background: rgba(51,65,85,0.3) }
+    h2 { color: #f1f5f9 }
+    a { color: #3b82f6 }
+    button { background: #3b82f6; color: #f1f5f9; border: none; cursor: pointer; padding: 4px 8px; border-radius: 4px; font-size: 13px }
+    button:hover { background: #2563eb }
+</style>
+<div class="container">
+    <h2>Courses Management</h2>
+    <a class="secondary" href="{{ url_for('add_course') }}">Add Course</a>
+    <table>
+        <thead><tr><th>Name</th><th>Students</th><th>Actions</th></tr></thead>
+        <tbody>
+            {% for c in courses %}
+            <tr>
+                <td>{{ c.name }}</td>
+                <td>{{ c.students|length }}</td>
+                <td>
+                    <a href="{{ url_for('edit_course', id=c.id) }}">Edit</a> |
+                    <form method="POST" action="{{ url_for('delete_course', id=c.id) }}" style="display:inline" onsubmit="return confirm('Delete course?')">
+                        <button type="submit" class="secondary">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3">No courses yet</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

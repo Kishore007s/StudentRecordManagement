@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Marks - Student Management{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="card">
+        <h1>Add Marks</h1>
+        
+        <form method="POST" style="display: flex; flex-direction: column; gap: 12px;">
+            <div>
+                <label style="display: block; margin-bottom: 6px; color: var(--text);">Student *</label>
+                <select name="student_id" required style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--dark-card); color: var(--text);">
+                    <option value="">-- Select Student --</option>
+                    {% for student in students %}
+                    <option value="{{ student.id }}">{{ student.student_id }} - {{ student.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 6px; color: var(--text);">Subject *</label>
+                <select name="subject_id" required style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--dark-card); color: var(--text);">
+                    <option value="">-- Select Subject --</option>
+                    {% for subject in subjects %}
+                    <option value="{{ subject.id }}">{{ subject.name }} ({{ subject.code }}) - {{ subject.credit_hours }} Credits</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 6px; color: var(--text);">Marks Obtained (0-100) *</label>
+                <input type="number" name="marks_obtained" min="0" max="100" step="0.5" required style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--dark-card); color: var(--text);" placeholder="Enter marks" />
+            </div>
+
+            <div style="background: rgba(148, 163, 184, 0.1); padding: 12px; border-radius: 4px; border-left: 3px solid var(--accent);">
+                <p style="margin: 0; color: var(--muted); font-size: 14px;"><strong>Grading Scale:</strong></p>
+                <p style="margin: 5px 0 0 0; color: var(--muted); font-size: 13px;">90-100: A (4.0) | 80-89: A- (3.7) | 70-79: B (3.0) | 60-69: B- (2.7) | 50-59: C (2.0) | 40-49: D (1.0) | Below 40: F (0.0)</p>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button type="submit" style="flex: 1; padding: 12px; background: var(--accent); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500;">Add Marks</button>
+                <a href="{{ url_for('marks') }}" style="flex: 1; padding: 12px; background: var(--border); color: var(--text); border: none; border-radius: 4px; cursor: pointer; text-decoration: none; text-align: center;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

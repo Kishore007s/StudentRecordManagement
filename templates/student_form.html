@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Student Form{% endblock %}
+{% block content %}
+<style>
+    body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f1f5f9 }
+    .center-card { background: #1e293b; border: 1px solid rgba(51,65,85,0.3); color: #f1f5f9; padding: 24px; border-radius: 8px; max-width: 500px; margin: 40px auto }
+    h2 { color: #f1f5f9 }
+    label { color: #cbd5e1; font-weight: 500; display: block; margin-top: 12px }
+    input, select { background: #0f172a; color: #f1f5f9; border: 1px solid #334155; padding: 8px 10px; border-radius: 4px; font-size: 14px }
+    input:focus, select:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1) }
+    button { background: #3b82f6; color: #f1f5f9; border: none; padding: 10px 16px; border-radius: 4px; font-weight: 500; cursor: pointer }
+    button:hover { background: #2563eb }
+    .alt-action { text-align: center; margin-top: 16px }
+    .alt-action a { color: #3b82f6 }
+    p { color: #94a3b8 }
+</style>
+<div class="card center-card">
+    <h2>{% if student %}Edit{% else %}Add{% endif %} Student</h2>
+    <form method="POST" class="form-grid">
+        <label>Student ID</label>
+        <input type="text" name="student_id" value="{{ student.student_id if student else '' }}" required />
+
+        <label>Full Name</label>
+        <input type="text" name="name" value="{{ student.name if student else '' }}" required />
+
+        <label>DOB</label>
+        <input type="text" name="dob" value="{{ student.dob if student else '' }}" placeholder="YYYY-MM-DD" />
+
+        <label>Gender</label>
+        <input type="text" name="gender" value="{{ student.gender if student else '' }}" />
+
+        <label>Contact</label>
+        <input type="text" name="contact" value="{{ student.contact if student else '' }}" />
+
+        <label>Address</label>
+        <input type="text" name="address" value="{{ student.address if student else '' }}" />
+
+        <label>Course (select or type)</label>
+        <div style="display:flex; gap:8px;">
+            <select name="course_id" style="flex:1">
+                <option value="">-- None --</option>
+                {% for c in courses %}
+                <option value="{{ c.id }}" {% if student and student.course_id==c.id %}selected{% endif %}>{{ c.name }}</option>
+                {% endfor %}
+            </select>
+            <input list="courses-list" name="course_name" placeholder="Or type a course name" style="flex:1" value="{{ student.course.name if student and student.course else '' }}" />
+        </div>
+        <datalist id="courses-list">
+            {% for c in courses %}
+                <option value="{{ c.name }}">
+            {% endfor %}
+        </datalist>
+
+        <p style="font-size:12px; color:#94a3b8; margin-top:6px">Tip: type a course name and press save — a new course will be created automatically.</p>
+
+        <label>Status</label>
+        <select name="status">
+            <option value="active" {% if student and student.status=='active' %}selected{% endif %}>Active</option>
+            <option value="inactive" {% if student and student.status=='inactive' %}selected{% endif %}>Inactive</option>
+            <option value="suspended" {% if student and student.status=='suspended' %}selected{% endif %}>Suspended</option>
+            <option value="graduated" {% if student and student.status=='graduated' %}selected{% endif %}>Graduated</option>
+        </select>
+
+        <label>Enrollment Date</label>
+        <input type="text" name="enrollment_date" value="{{ student.enrollment_date if student else '' }}" placeholder="YYYY-MM-DD" />
+
+        <label>GPA (0.0 - 4.0)</label>
+        <input type="number" name="gpa" step="0.1" min="0" max="4" value="{{ student.gpa if student else '0' }}" />
+
+        <label>Attendance (%)</label>
+        <input type="number" name="attendance" min="0" max="100" value="{{ student.attendance if student else '0' }}" />
+
+        <div style="display:flex; gap:10px; margin-top:16px;">
+            <button type="submit">{% if student %}Update Student{% else %}Add Student{% endif %}</button>
+            <a href="{{ url_for('students') }}" style="display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; background:transparent; border-radius:4px; color:var(--accent); text-decoration:none;">Cancel</a>
+        </div>
+    </form>
+    <p class="alt-action"><a href="{{ url_for('students') }}">Back to list</a></p>
+</div>
+{% endblock %}

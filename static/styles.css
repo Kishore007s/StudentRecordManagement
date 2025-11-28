@@ -1,0 +1,78 @@
+/* Professional, minimal UI for student records app with dark theme */
+:root{
+  --bg:#f7f9fc;
+  --card:#ffffff;
+  --accent:#0b74de;
+  --muted:#6b7280;
+  --danger:#e11d48;
+  --radius:10px;
+  --max-width:900px;
+  --dark-bg:#0f172a;
+  --dark-card:#1e293b;
+  --dark-text:#f1f5f9;
+  --dark-muted:#94a3b8;
+  --dark-accent:#3b82f6;
+}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--bg); color:#111827; margin:0; padding:32px;}
+body.dark-theme{background:var(--dark-bg); color:var(--dark-text)}
+body.login-page{display:flex; align-items:center; justify-content:center; min-height:100vh; padding:0; background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%)}
+body.login-page .center-card{width:100%; max-width:420px; margin:0; padding:40px 32px; background:var(--dark-card); border:1px solid rgba(51,65,85,0.5); box-shadow:0 20px 50px rgba(0,0,0,0.3)}
+.center-card{max-width:420px; margin:40px auto}
+.card{background:var(--card); border-radius:var(--radius); box-shadow:0 6px 18px rgba(15,23,42,0.06); padding:28px}
+.dark-theme .card{background:var(--dark-card); border:1px solid rgba(51,65,85,0.3)}
+h2{margin:0 0 12px 0; font-weight:600; color:#0f172a; text-align:center}
+.dark-theme h2{color:var(--dark-text)}
+.error{color:var(--danger); background:rgba(225,29,72,0.06); padding:10px 12px; border-radius:8px; border-left:4px solid var(--danger)}
+.dark-theme .error{background:rgba(225,29,72,0.12)}
+.form-grid{display:grid; grid-template-columns:1fr; gap:12px; margin-top:16px}
+label{font-size:13px; color:var(--muted); font-weight:500}
+.dark-theme label{color:var(--dark-muted)}
+input[type="text"], input[type="password"], input[type="number"], select{padding:11px 14px; border:1px solid #e6eef8; border-radius:8px; background:#fbfdff; font-size:14px; transition:all 0.2s}
+.dark-theme input[type="text"], .dark-theme input[type="password"], .dark-theme input[type="number"], .dark-theme select{border-color:rgba(51,65,85,0.4); background:#334155; color:var(--dark-text)}
+input[type="text"]:focus, input[type="password"]:focus, input[type="number"]:focus, select:focus{outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(11,116,222,0.1)}
+.dark-theme input[type="text"]:focus, .dark-theme input[type="password"]:focus, .dark-theme input[type="number"]:focus, .dark-theme select:focus{box-shadow:0 0 0 3px rgba(59,130,246,0.2)}
+button{background:var(--accent); color:#fff; border:none; padding:11px 16px; border-radius:8px; cursor:pointer; font-weight:600; font-size:14px; transition:all 0.2s}
+button:hover{opacity:0.9; transform:translateY(-1px)}
+button.secondary{background:#eef2ff; color:var(--accent)}
+.dark-theme button.secondary{background:rgba(59,130,246,0.15); color:var(--dark-accent)}
+a{color:var(--accent); text-decoration:none; font-weight:500}
+.dark-theme a{color:var(--dark-accent)}
+.alt-action{margin-top:16px; font-size:14px; color:var(--muted)}
+.dark-theme .alt-action{color:var(--dark-muted)}
+
+/* Dashboard layout */
+.container{max-width:var(--max-width); margin:30px auto; background:var(--card); padding:28px; border-radius:12px; box-shadow:0 8px 30px rgba(15,23,42,0.05)}
+.container > h2{display:flex; justify-content:space-between; align-items:center}
+.container a{margin-left:8px}
+form label{display:block; margin-top:8px}
+table{width:100%; border-collapse:collapse; margin-top:16px}
+th, td{border-bottom:1px solid #f1f5f9; text-align:left; padding:10px}
+thead th{color:var(--muted); font-weight:600; font-size:13px}
+tbody tr:hover{background:#fbfdff}
+
+/* Responsive */
+@media (min-width:900px){
+  .form-grid{grid-template-columns:1fr 1fr;}
+  .form-grid label{grid-column:span 2}
+  .form-grid input{grid-column:span 2}
+}
+
+/* Ensure form inputs are visible in dark-themed templates
+   Force text color and placeholder color so typed text is not hidden
+*/
+input, select, textarea {
+  color: var(--dark-text) !important;
+  background: #0f172a !important;
+  border: 1px solid rgba(51,65,85,0.4) !important;
+}
+input::placeholder, textarea::placeholder {
+  color: var(--dark-muted) !important;
+  opacity: 1;
+}
+/* Autofill / webkit fixes to ensure text remains visible */
+input:-webkit-autofill, textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--dark-text) !important;
+  box-shadow: 0 0 0px 1000px #0f172a inset !important;
+}
+

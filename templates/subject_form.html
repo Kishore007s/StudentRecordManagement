@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if subject %}Edit{% else %}Add{% endif %} Subject - Student Management{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="card">
+        <h1>{% if subject %}Edit Subject{% else %}Add New Subject{% endif %}</h1>
+        
+        <form method="POST" style="display: flex; flex-direction: column; gap: 12px;">
+            <div>
+                <label style="display: block; margin-bottom: 6px; color: var(--text);">Subject Name *</label>
+                <input type="text" name="name" required style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--dark-card); color: var(--text);" value="{{ subject.name if subject else '' }}" />
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 6px; color: var(--text);">Subject Code *</label>
+                <input type="text" name="code" required style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--dark-card); color: var(--text);" value="{{ subject.code if subject else '' }}" />
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 6px; color: var(--text);">Credit Hours</label>
+                <input type="number" name="credit_hours" step="0.5" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--dark-card); color: var(--text);" value="{{ subject.credit_hours if subject else '3.0' }}" />
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 6px; color: var(--text);">Description</label>
+                <textarea name="description" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--dark-card); color: var(--text); min-height: 100px; font-family: inherit;">{{ subject.description if subject else '' }}</textarea>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button type="submit" style="flex: 1; padding: 12px; background: var(--accent); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500;">
+                    {% if subject %}Update Subject{% else %}Add Subject{% endif %}
+                </button>
+                <a href="{{ url_for('subjects') }}" style="flex: 1; padding: 12px; background: var(--border); color: var(--text); border: none; border-radius: 4px; cursor: pointer; text-decoration: none; text-align: center;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

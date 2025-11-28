@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Course Form{% endblock %}
+{% block content %}
+<style>
+    body { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f1f5f9 }
+    .center-card { background: #1e293b; border: 1px solid rgba(51,65,85,0.3); color: #f1f5f9; padding: 24px; border-radius: 8px; max-width: 500px; margin: 40px auto }
+    h2 { color: #f1f5f9 }
+    label { color: #cbd5e1; font-weight: 500; display: block; margin-top: 12px }
+    input, select { background: #0f172a; color: #f1f5f9; border: 1px solid #334155; padding: 8px 10px; border-radius: 4px; font-size: 14px }
+    input:focus, select:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1) }
+    button { background: #3b82f6; color: #f1f5f9; border: none; padding: 10px 16px; border-radius: 4px; font-weight: 500; cursor: pointer }
+    button:hover { background: #2563eb }
+    .alt-action { text-align: center; margin-top: 16px }
+    .alt-action a { color: #3b82f6 }
+</style>
+<div class="card center-card">
+    <h2>{% if course %}Edit{% else %}Add{% endif %} Course</h2>
+    <form method="POST" class="form-grid">
+        <label>Name</label>
+        <input type="text" name="name" value="{{ course.name if course else '' }}" required />
+
+        <!-- Description field removed per request -->
+
+        <div></div>
+        <button type="submit" class="primary">Save</button>
+    </form>
+    <p class="alt-action"><a href="{{ url_for('courses') }}">Back to list</a></p>
+</div>
+{% endblock %}

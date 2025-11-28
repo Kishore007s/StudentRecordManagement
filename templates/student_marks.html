@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ student.name }}'s Marks - Student Management{% endblock %}
+
+{% block content %}
+<div style="max-width: var(--max-width); margin: 0 auto;">
+    <div class="card" style="margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+                <h1 style="margin: 0 0 10px 0;">{{ student.name }}</h1>
+                <p style="margin: 0; color: var(--muted);">Student ID: {{ student.student_id }}</p>
+                <p style="margin: 5px 0 0 0; color: var(--muted);">Course: {{ student.course.name if student.course else 'Not assigned' }}</p>
+            </div>
+            <div style="text-align: right;">
+                <div style="background: var(--accent); color: white; padding: 20px; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 28px; font-weight: bold;">{{ student.gpa }}</div>
+                    <div style="font-size: 12px; margin-top: 5px;">CGPA</div>
+                </div>
+                {% if current_user.role in ('teacher', 'admin') %}
+                <div style="margin-top:10px;">
+                    <a href="{{ url_for('export_marks', student_id=student.id) }}" style="display:inline-block; margin-top:8px; background:#10b981; color:white; padding:8px 12px; border-radius:6px; text-decoration:none;">Export Student Marks</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {% if marks %}
+    <div class="card">
+        <h2 style="margin-top: 0;">Marks Breakdown</h2>
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--border); background: rgba(148, 163, 184, 0.1);">
+                    <th style="padding: 12px; text-align: left; color: var(--accent);">Subject</th>
+                    <th style="padding: 12px; text-align: center; color: var(--accent);">Credit Hours</th>
+                    <th style="padding: 12px; text-align: center; color: var(--accent);">Marks (Out of 100)</th>
+                    <th style="padding: 12px; text-align: center; color: var(--accent);">Grade</th>
+                    <th style="padding: 12px; text-align: center; color: var(--accent);">Grade Point</th>
+                    <th style="padding: 12px; text-align: center; color: var(--accent);">Weighted Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% set total_credits = 0 %}
+                {% set total_weighted = 0 %}
+                {% for mark in marks %}
+                <tr style="border-bottom: 1px solid var(--border);">
+                    <td style="padding: 12px; color: var(--text);">{{ mark.subject.name }} ({{ mark.subject.code }})</td>
+                    <td style="padding: 12px; text-align: center; color: var(--text);">{{ mark.subject.credit_hours }}</td>
+                    <td style="padding: 12px; text-align: center; color: var(--text);">{{ mark.marks_obtained }}</td>
+                    <td style="padding: 12px; text-align: center; color: var(--text);">{{ mark.grade }}</td>
+                    <td style="padding: 12px; text-align: center; color: var(--text);">{{ mark.grade_point }}</td>
+                    <td style="padding: 12px; text-align: center; color: var(--text);">{{ "%.2f"|format(mark.grade_point * mark.subject.credit_hours) }}</td>
+                </tr>
+                {% set total_credits = total_credits + mark.subject.credit_hours %}
+                {% set total_weighted = total_weighted + (mark.grade_point * mark.subject.credit_hours) %}
+                {% endfor %}
+                <tr style="border-top: 2px solid var(--border); background: rgba(148, 163, 184, 0.1); font-weight: bold;">
+                    <td style="padding: 12px; color: var(--text);">TOTAL</td>
+                    <td style="padding: 12px; text-align: center; color: var(--accent);">{{ "%.2f"|format(total_credits) }}</td>
+                    <td style="padding: 12px; text-align: center; color: var(--text);">-</td>
+                    <td style="padding: 12px; text-align: center; color: var(--text);">-</td>
+                    <td style="padding: 12px; text-align: center; color: var(--text);">-</td>
+                    <td style="padding: 12px; text-align: center; color: var(--accent);">{{ "%.2f"|format(total_weighted) }}</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="background: rgba(148, 163, 184, 0.1); padding: 16px; border-radius: 4px; margin-top: 20px; border-left: 3px solid var(--accent);">
+            <p style="margin: 0; color: var(--text);">
+                <strong>Cumulative GPA (CGPA) Calculation:</strong>
+                <br><span style="color: var(--muted); font-size: 13px;">CGPA = Sum of (Grade Point × Credit Hours) / Total Credit Hours</span>
+                <br><span style="color: var(--muted); font-size: 13px;">CGPA = {{ "%.2f"|format(total_weighted) }} / {{ "%.2f"|format(total_credits) }} = <strong style="color: var(--accent);">{{ student.gpa }}</strong></span>
+            </p>
+        </div>
+    </div>
+    {% else %}
+    <div class="card" style="text-align: center; color: var(--muted);">
+        <p>No marks entered yet.</p>
+    </div>
+    {% endif %}
+
+    <div style="margin-top: 20px;">
+        <a href="{{ url_for('students') }}" style="color: var(--accent); text-decoration: none;">← Back to Students</a>
+    </div>
+</div>
+{% endblock %}
